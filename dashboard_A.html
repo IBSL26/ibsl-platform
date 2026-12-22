@@ -3299,10 +3299,10 @@
             </div>
           </div>
 
-          <!-- 22 Nov 2026: assessor marking forms. Admin uploads the returned fillable PDFs; the portal reads the marks, works out each member's capstone score per assessor, averages them and saves through admin_set_capstone_score. -->
+          <!-- 22 Nov 2026 (split 27 Nov: facilitator Blueprint forms + assessor presentation forms): marking forms. Admin uploads the returned fillable PDFs; the portal reads the marks, works out each member's capstone score per assessor, averages them and saves through admin_set_capstone_score. -->
           <div id="capstoneMarksPanel" class="capstone-team" style="display:none;">
-            <div class="capstone-team__head"><h2 class="capstone-team__name">Assessor marking forms</h2></div>
-            <p class="capmk-intro">Upload the completed marking forms the assessors returned: one PDF for each assessor and team. The portal reads the marks, works out each member’s capstone score for each assessor and averages them. Where assessors are more than 10 marks apart, the score is flagged for the panel to agree. Check the scores, change any the panel agreed differently, then select Save scores.</p>
+            <div class="capstone-team__head"><h2 class="capstone-team__name">Capstone marking forms</h2></div>
+            <p class="capmk-intro">Upload the completed marking forms: the facilitators’ Blueprint forms (one PDF for each facilitator and team) and the assessors’ presentation forms (one PDF for each assessor and team). The portal averages the facilitators’ Blueprint scores for each team (out of 60) and the assessors’ presentation and personal mastery scores for each member (out of 40), then adds them to give each member’s capstone score. Where facilitators are more than 6 marks apart on a Blueprint, or assessors more than 4 marks apart on a member, the score is flagged for the panel to agree. Check the scores, change any the panel agreed differently, then select Save scores.</p>
             <div class="capstone-team__actions">
               <label class="btn btn--primary" for="capMarksFiles" style="cursor:pointer;">Upload marking forms</label>
               <input type="file" id="capMarksFiles" accept="application/pdf,.pdf" multiple style="display:none;">
@@ -13376,6 +13376,7 @@ sam@gamma.org, Sam Lee, participant,`;
     }
     // ===== 22 Nov 2026: assessor marking forms (fillable PDFs) → capstone scores =====
     // Capstone score per assessor = Blueprint score (sum of the 12 section totals × 5%) + Command × 28% + Delivery × 12%.
+    // 27 Nov 2026: facilitators mark the Blueprint (/60, averaged per team); assessors mark Command and Delivery (/40, averaged per member); capstone = the two averages added.
     // A check mark is the assessor's mark where entered, otherwise the system mark printed on the form.
     const capMarks = { forms: {} };   // key team_id|assessor -> parsed form
     function capMarksReset() {
@@ -13399,9 +13400,20 @@ sam@gamma.org, Sam Lee, participant,`;
       const form = doc.getForm();
       const get = function(n) { try { return String(form.getTextField(n).getText() || '').trim(); } catch (e) { return ''; } };
       let meta = null; try { meta = JSON.parse(get('ibsl_meta')); } catch (e) {}
-      if (!meta || !meta.team_id || !Array.isArray(meta.sys)) throw new Error('This is not an IBSL capstone marking form.');
+      // 27 Nov 2026: forms split — kind 'blueprint' (facilitators, Blueprint /60) and kind 'individual' (assessors, Command and Delivery /40). Forms without a kind are the 22 Nov combined forms.
+      const kind = meta && meta.kind ? meta.kind : 'combined';
+      if (!meta || !meta.team_id || (kind !== 'individual' && !Array.isArray(meta.sys)) || (kind === 'individual' && !Array.isArray(meta.members))) throw new Error('This is not an IBSL capstone marking form.');
       const notes = []; let g = 0, total = 0, blank = 0;
       const num = function(v, max, label) { const n = Number(String(v).replace(',', '.')); if (!Number.isFinite(n) || n < 0 || n > max) { notes.push(label + ' reads “' + v + '”, which is not a mark from 0 to ' + max + '; counted as 0.'); return 0; } return n; };
+      const marker = get('assessor') || get('nda_name') || file.name.replace(/\.pdf$/i, '');
+      if (kind === 'individual') {
+        const ind = meta.members.map(function(m, idx) {
+          const c = get('cmd_' + idx), d = get('del_' + idx);
+          if (c === '' || d === '') { notes.push((m.name || 'A member') + ': ' + (c === '' && d === '' ? 'Command and Delivery' : c === '' ? 'Command' : 'Delivery') + ' not marked.'); return { pid: m.pid, name: m.name, ind: null }; }
+          return { pid: m.pid, name: m.name, ind: num(c, 100, (m.name || '') + ' Command') * 0.28 + num(d, 100, (m.name || '') + ' Delivery') * 0.12 };
+        });
+        return { kind: kind, team_id: meta.team_id, cohort_id: meta.cohort_id, team: meta.team, assessor: marker, members: ind, notes: notes, file: file.name };
+      }
       meta.sys.forEach(function(sec, i) {
         sec.forEach(function(sm, k) {
           const v = get('am_' + g);
@@ -13411,15 +13423,16 @@ sam@gamma.org, Sam Lee, participant,`;
           g++;
         });
       });
-      if (blank) notes.push(blank + ' check' + (blank === 1 ? '' : 's') + ' marked “Assessor to mark” or “Not yet submitted” left blank; counted as 0.');
+      if (blank) notes.push(blank + ' check' + (blank === 1 ? '' : 's') + ' marked “' + (kind === 'blueprint' ? 'Facilitator' : 'Assessor') + ' to mark” or “Not yet submitted” left blank; counted as 0.');
       const bp = total * 0.05;
+      if (kind === 'blueprint') return { kind: kind, team_id: meta.team_id, cohort_id: meta.cohort_id, team: meta.team, assessor: marker, bp: bp, notes: notes, file: file.name };
       const members = (meta.members || []).map(function(m, idx) {
         const c = get('cmd_' + idx), d = get('del_' + idx);
         if (c === '' || d === '') { notes.push((m.name || 'A member') + ': ' + (c === '' && d === '' ? 'Command and Delivery' : c === '' ? 'Command' : 'Delivery') + ' not marked.'); return { pid: m.pid, name: m.name, cap: null }; }
         return { pid: m.pid, name: m.name, cap: bp + num(c, 100, (m.name || '') + ' Command') * 0.28 + num(d, 100, (m.name || '') + ' Delivery') * 0.12 };
       });
-      const assessor = get('assessor') || get('nda_name') || file.name.replace(/\.pdf$/i, '');
-      return { team_id: meta.team_id, cohort_id: meta.cohort_id, team: meta.team, assessor: assessor, bp: bp, members: members, notes: notes, file: file.name };
+      const assessor = marker;
+      return { kind: kind, team_id: meta.team_id, cohort_id: meta.cohort_id, team: meta.team, assessor: assessor, bp: bp, members: members, notes: notes, file: file.name };
     }
     async function capMarksRead(files) {
       const msg = document.getElementById('capMarksMsg');
@@ -13431,8 +13444,8 @@ sam@gamma.org, Sam Lee, participant,`;
         try {
           const r = await capMarksParse(f);
           if (r.cohort_id && r.cohort_id !== capstoneState.cohortId) { errors.push(f.name + ': this form belongs to another cohort.'); continue; }
-          const key = r.team_id + '|' + r.assessor.toLowerCase();
-          if (capMarks.forms[key]) errors.push(f.name + ': replaces the earlier form from ' + r.assessor + ' for ' + r.team + '.');
+          const key = r.team_id + '|' + r.kind + '|' + r.assessor.toLowerCase();
+          if (capMarks.forms[key]) errors.push(f.name + ': replaces the earlier ' + (r.kind === 'blueprint' ? 'Blueprint' : r.kind === 'individual' ? 'presentation' : 'marking') + ' form from ' + r.assessor + ' for ' + r.team + '.');
           capMarks.forms[key] = r;
         } catch (e) { errors.push(f.name + ': ' + (e && e.message ? e.message : 'could not be read.')); }
       }
@@ -13442,32 +13455,50 @@ sam@gamma.org, Sam Lee, participant,`;
     function capMarksRender(errors) {
       const out = document.getElementById('capMarksResult'); if (!out) return;
       const forms = Object.values(capMarks.forms);
-      const assessors = Array.from(new Set(forms.map(function(f) { return f.assessor; }))).sort();
       const saved = {}; Object.values(capstoneState.membersByTeam || {}).forEach(function(list) { list.forEach(function(m) { saved[m.profile_id] = m.score_pct; }); });
+      const avgOf = function(v) { return v.length ? v.reduce(function(a, b) { return a + b; }, 0) / v.length : null; };
+      const spreadOf = function(v) { return v.length > 1 ? Math.max.apply(null, v) - Math.min.apply(null, v) : 0; };
+      const fmt = function(v) { return v === null ? '<span class="capstone-score-saved">—</span>' : v.toFixed(1); };
       let rows = '';
       (capstoneState.teams || []).forEach(function(t) {
         const tf = forms.filter(function(f) { return f.team_id === t.id; });
         if (!tf.length) return;
-        rows += '<tr><td class="capmk-team" colspan="' + (assessors.length + 4) + '">' + capstoneEsc(t.team_name) + ' · ' + tf.length + ' assessor' + (tf.length === 1 ? '' : 's') + '</td></tr>';
-        const list = (capstoneState.membersByTeam[t.id] || []);
-        list.forEach(function(m) {
-          const byA = {}; tf.forEach(function(f) { const mm = f.members.filter(function(x) { return x.pid === m.profile_id; })[0]; if (mm && mm.cap !== null) byA[f.assessor] = mm.cap; });
-          const vals = Object.values(byA);
-          const avg = vals.length ? vals.reduce(function(a, b) { return a + b; }, 0) / vals.length : null;
-          const spread = vals.length > 1 ? Math.max.apply(null, vals) - Math.min.apply(null, vals) : 0;
-          const flag = spread > 10;
-          rows += '<tr><td>' + capstoneEsc(m.full_name) + '</td>' +
-            assessors.map(function(a) { return '<td>' + (a in byA ? byA[a].toFixed(1) : '<span class="capstone-score-saved">—</span>') + '</td>'; }).join('') +
-            '<td>' + (avg === null ? '—' : avg.toFixed(1)) + '</td>' +
-            '<td>' + (avg === null ? '<span class="capmk-flag">No marks</span>' : flag ? '<span class="capmk-flag">' + Math.round(spread) + ' apart · panel to agree</span>' : '<span class="capmk-ok">Agreed</span>') + '</td>' +
-            '<td><input type="number" min="0" max="100" step="1" class="capstone-score-input capmk-input" data-profile-id="' + capstoneEsc(m.profile_id) + '" data-cohort-id="' + capstoneEsc(t.cohort_id) + '"' + (avg === null ? '' : ' value="' + Math.round(avg) + '"') + '>' +
+        // 27 Nov 2026: facilitators' Blueprint forms + assessors' presentation forms. Combined 22 Nov forms are used only when a team has no split forms.
+        const bpForms = tf.filter(function(f) { return f.kind === 'blueprint'; });
+        const indForms = tf.filter(function(f) { return f.kind === 'individual'; });
+        const legacy = tf.filter(function(f) { return f.kind === 'combined'; });
+        const split = bpForms.length || indForms.length;
+        rows += '<tr><td class="capmk-team" colspan="6">' + capstoneEsc(t.team_name) + ' · ' +
+          (split ? bpForms.length + ' facilitator form' + (bpForms.length === 1 ? '' : 's') + ' · ' + indForms.length + ' assessor form' + (indForms.length === 1 ? '' : 's')
+                 : legacy.length + ' combined form' + (legacy.length === 1 ? '' : 's')) + '</td></tr>';
+        const bpVals = bpForms.map(function(f) { return f.bp; });
+        const bpAvg = avgOf(bpVals), bpSpread = spreadOf(bpVals);
+        (capstoneState.membersByTeam[t.id] || []).forEach(function(m) {
+          let bp = null, ind = null, cap = null; const checks = [];
+          if (split) {
+            const iv = []; indForms.forEach(function(f) { const mm = f.members.filter(function(x) { return x.pid === m.profile_id; })[0]; if (mm && mm.ind !== null) iv.push(mm.ind); });
+            bp = bpAvg; ind = avgOf(iv);
+            if (bp === null) checks.push('Blueprint not marked');
+            else if (bpSpread > 6) checks.push('Facilitators ' + Math.round(bpSpread) + ' apart');
+            if (ind === null) checks.push('Presentation not marked');
+            else if (spreadOf(iv) > 4) checks.push('Assessors ' + Math.round(spreadOf(iv)) + ' apart');
+            if (bp !== null && ind !== null) cap = bp + ind;
+          } else {
+            const cv = []; legacy.forEach(function(f) { const mm = f.members.filter(function(x) { return x.pid === m.profile_id; })[0]; if (mm && mm.cap !== null) cv.push(mm.cap); });
+            cap = avgOf(cv);
+            if (cap === null) checks.push('No marks'); else if (spreadOf(cv) > 10) checks.push('Assessors ' + Math.round(spreadOf(cv)) + ' apart');
+          }
+          const flagged = checks.length > 0;
+          rows += '<tr><td>' + capstoneEsc(m.full_name) + '</td><td>' + fmt(bp) + '</td><td>' + fmt(ind) + '</td><td>' + fmt(cap) + '</td>' +
+            '<td>' + (flagged ? '<span class="capmk-flag">' + capstoneEsc(checks.join(' · ')) + (cap === null ? '' : ' · panel to agree') + '</span>' : '<span class="capmk-ok">Agreed</span>') + '</td>' +
+            '<td><input type="number" min="0" max="100" step="1" class="capstone-score-input capmk-input" data-profile-id="' + capstoneEsc(m.profile_id) + '" data-cohort-id="' + capstoneEsc(t.cohort_id) + '"' + (cap === null ? '' : ' value="' + Math.round(cap) + '"') + '>' +
             (typeof saved[m.profile_id] === 'number' ? ' <span class="capstone-score-saved">now: ' + saved[m.profile_id] + '</span>' : '') + '</td></tr>';
         });
       });
       const notes = [];
       forms.forEach(function(f) { f.notes.forEach(function(n) { notes.push(f.assessor + ' · ' + f.team + ': ' + n); }); });
       (errors || []).forEach(function(e) { notes.push(e); });
-      out.innerHTML = (rows ? '<table class="capmk-table"><thead><tr><th>Member</th>' + assessors.map(function(a) { return '<th>' + capstoneEsc(a) + '</th>'; }).join('') + '<th>Average</th><th>Check</th><th>Score to save</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      out.innerHTML = (rows ? '<table class="capmk-table"><thead><tr><th>Member</th><th>Blueprint /60</th><th>Presentation /40</th><th>Capstone</th><th>Check</th><th>Score to save</th></tr></thead><tbody>' + rows + '</tbody></table>' +
           '<div class="capstone-team__actions" style="margin-top:10px;"><button type="button" class="btn btn--primary" id="capMarksSave">Save scores</button><span id="capMarksSaveMsg" class="capstone-score-saved"></span></div>' : '') +
         (notes.length ? '<ul class="capmk-notes">' + notes.map(function(n) { return '<li>' + capstoneEsc(n) + '</li>'; }).join('') + '</ul>' : '');
       const btn = document.getElementById('capMarksSave'); if (btn) btn.onclick = capMarksSave;
@@ -14642,7 +14673,7 @@ sam@gamma.org, Sam Lee, participant,`;
 
       function unitTitle(n) { return 'Unit ' + n + ' · ' + UNIT_TITLES[n]; }
       // A session is either a unit session (one or more units, 1 Nov 2026) or a programme event.
-      var PORTAL_URL = 'https://ibslportal.netlify.app';   // stands in for the Zoom link of an in-person event
+      var PORTAL_URL = 'https://portal.ibsleadership.com';   // stands in for the Zoom link of an in-person event
       function fillUnitOptions() {
         var box = $('sesUnits');
         if (box.children.length) return;

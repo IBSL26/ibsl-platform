@@ -22,7 +22,7 @@ const SUPABASE_URL         = Deno.env.get('SUPABASE_URL')!
 // Supabase supplies SUPABASE_SERVICE_ROLE_KEY to every function; SB_SERVICE_ROLE_KEY is the older fallback.
 const SUPABASE_SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || Deno.env.get('SB_SERVICE_ROLE_KEY')!
 const CRON_SECRET          = Deno.env.get('CRON_SECRET') || ''
-const PORTAL_URL           = 'https://ibslportal.netlify.app'
+const PORTAL_URL           = 'https://portal.ibsleadership.com'
 const FROM_ADDRESS         = 'IBSLeadership S2R Portal <noreply@mail.ibsleadership.com>'
 const ADMIN_INBOX          = 'projects@ibsleadership.com'
 

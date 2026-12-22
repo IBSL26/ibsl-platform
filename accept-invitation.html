@@ -64,10 +64,10 @@
     <p class="subtitle" style="margin-bottom:20px;">Your invitation link works once only. After registration, you sign in at the portal address below with your email and the password you set.</p>
     <div class="portal-box">
       <p class="pb-label">Your S2R® Portal address</p>
-      <p class="pb-link">https://ibslportal.netlify.app</p>
+      <p class="pb-link">https://portal.ibsleadership.com</p>
       <button class="pb-copy" type="button" onclick="copyPortalLink(this)">Copy link</button>
     </div>
-    <a class="btn btn-link" href="https://ibslportal.netlify.app">Sign in to the portal →</a>
+    <a class="btn btn-link" href="https://portal.ibsleadership.com">Sign in to the portal →</a>
   </div>
 
   <div class="form-state" id="formState">
@@ -125,7 +125,7 @@
     <p class="subtitle" id="doneMessage" style="margin-bottom:24px;">Your account is ready.</p>
     <div class="portal-box">
       <p class="pb-label">Save your S2R® Portal address</p>
-      <p class="pb-link">https://ibslportal.netlify.app</p>
+      <p class="pb-link">https://portal.ibsleadership.com</p>
       <button class="pb-copy" type="button" onclick="copyPortalLink(this)">Copy link</button>
     </div>
     <ol class="signin-steps">
@@ -134,7 +134,7 @@
       <li>To sign in, enter <strong id="doneEmail">your email</strong> and the password you have just set.</li>
       <li>Forgot your password? Select <strong>Forgot password</strong> on the sign-in screen.</li>
     </ol>
-    <a class="btn btn-link" id="goPortalBtn" href="https://ibslportal.netlify.app">Go to my portal →</a>
+    <a class="btn btn-link" id="goPortalBtn" href="https://portal.ibsleadership.com">Go to my portal →</a>
   </div>
 
   <p class="footer-note">© 2026 IBSLeadership · S2R® Strategy2Results®</p>
@@ -162,7 +162,7 @@
   }
 
   function copyPortalLink(btn) {
-    var url = 'https://ibslportal.netlify.app';
+    var url = 'https://portal.ibsleadership.com';
     var done = function() { btn.textContent = 'Copied ✓'; setTimeout(function() { btn.textContent = 'Copy link'; }, 2000); };
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, function() { window.prompt('Copy this link:', url); }); }
@@ -182,15 +182,15 @@
   }
 
   function redirectForRole(r) {
-    if (r === 'facilitator') return 'https://ibslportal.netlify.app/dashboard_F.html';
-    if (r === 'admin') return 'https://ibslportal.netlify.app/dashboard_A.html';
+    if (r === 'facilitator') return 'https://portal.ibsleadership.com/dashboard_F.html';
+    if (r === 'admin') return 'https://portal.ibsleadership.com/dashboard_A.html';
     // Participants land on the Participant Journey Portal, where every unit stays locked
     // until it is unlocked during the live class.
     try {
       sessionStorage.setItem('ibsl_portal_role', 'Participant Access');
       sessionStorage.setItem('ibsl_portal_days', 'Welcome, ' + ((currentInvitation && currentInvitation.full_name) || ''));
     } catch (e) {}
-    return 'https://ibslportal.netlify.app/index.html';
+    return 'https://portal.ibsleadership.com/index.html';
   }
 
   // Establish a session from the invite link (reusable link, 1 Nov 2026).
