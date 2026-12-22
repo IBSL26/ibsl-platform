@@ -27,9 +27,9 @@
     if (!bar || document.querySelector('.cmp-bar')) return;
     var st = document.createElement('style');
     st.textContent = '.cmp-bar{margin-top:14px;padding-top:12px;border-top:1px solid rgba(26,122,106,.25);}' +
-      '.cmp-label{display:block;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#1a7a6a;margin-bottom:6px;}' +
-      '.cmp-name{font-size:15px;font-weight:700;color:#fff;margin-bottom:4px;}' +
-      '.cmp-text{font-size:13px;line-height:1.6;color:rgba(255,255,255,.75);margin-bottom:10px;}' +
+      '.cmp-label{display:block;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#1f4d3a;margin-bottom:6px;}' +
+      '.cmp-name{font-size:15px;font-weight:700;color:#1b2a22;margin-bottom:4px;}' +
+      '.cmp-text{font-size:14px;line-height:1.6;color:#3e4e46;margin-bottom:10px;}' +
       '.cmp-skills{display:flex;flex-wrap:wrap;gap:8px;}';
     document.head.appendChild(st);
     var d = document.createElement('div');

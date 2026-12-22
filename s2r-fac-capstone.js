@@ -12,24 +12,24 @@
     4: 'Direction Integrity (ABCV-MBT)', 5: 'Aligning Heart & Mind', 6: 'Performance Management Setup', 7: 'Establishing Performance Expectations',
     8: 'Performance Measurement', 9: 'Strategic Unclogging', 10: 'ESRG Alignment', 11: 'Culture Reinforcement & Organisational Health', 12: 'Sustaining Performance' };
   var CSS = '.sfc-o{position:fixed;inset:0;z-index:9000;background:rgba(5,15,9,.82);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:40px 16px;}' +
-    '.sfc-d{width:100%;max-width:980px;background:#1c2a1e;border:1px solid rgba(201,168,76,.35);border-top:3px solid #c9a84c;border-radius:4px;padding:28px 30px;font-family:Montserrat,sans-serif;color:rgba(255,255,255,.85);}' +
+    '.sfc-d{width:100%;max-width:980px;background:#ffffff;border:1px solid rgba(176,141,87,0.455);border-top:3px solid rgba(176,141,87,1);border-radius:10px;padding:28px 30px;font-family:Nunito,sans-serif;color:#3e4e46;}' +
     '.sfc-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:10px;}' +
-    '.sfc-k{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#c9a84c;}' +
-    '.sfc-t{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.7rem;font-weight:400;color:#fff;margin-top:4px;}' +
-    '.sfc-x,.sfc-r{background:none;border:1px solid rgba(201,168,76,.55);color:#c9a84c;font:700 10px Montserrat,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:9px 16px;border-radius:2px;cursor:pointer;}' +
-    '.sfc-r{background:#c9a84c;color:#1c2a1e;}' +
-    '.sfc-n{font-size:12px;line-height:1.6;color:rgba(255,255,255,.7);margin-bottom:6px;}' +
-    '.sfc-g{border-top:1px solid rgba(201,168,76,.25);padding:18px 0 6px;}' +
+    '.sfc-k{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#765829;}' +
+    '.sfc-t{font-family:"Outfit",Georgia,serif;font-size:1.7rem;font-weight:400;color:#fff;margin-top:4px;}' +
+    '.sfc-x,.sfc-r{background:none;border:1px solid rgba(176,141,87,0.715);color:#765829;font:700 12px Nunito,sans-serif;letter-spacing:1px;text-transform:uppercase;padding:9px 16px;border-radius:10px;cursor:pointer;}' +
+    '.sfc-r{background:#b08d57;color:#1c2a1e;}' +
+    '.sfc-n{font-size:13px;line-height:1.6;color:#3e4e46;margin-bottom:6px;}' +
+    '.sfc-g{border-top:1px solid rgba(176,141,87,0.325);padding:18px 0 6px;}' +
     '.sfc-gh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;}' +
-    '.sfc-gn{font-size:15px;font-weight:600;color:#fff;}.sfc-gm{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px;}' +
-    '.sfc-tb{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;}' +
-    '.sfc-tb th{text-align:left;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#c9a84c;padding:6px 8px;border-bottom:1px solid rgba(201,168,76,.3);}' +
-    '.sfc-tb td{padding:8px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top;line-height:1.5;color:rgba(255,255,255,.85);overflow-wrap:anywhere;}' +
-    '.sfc-s{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:2px;white-space:nowrap;}' +
-    '.sfc-s.ok{background:rgba(125,219,163,.15);color:#7ddba3;}.sfc-s.wait{background:rgba(243,196,90,.15);color:#f3c45a;}' +
-    '.sfc-s.prog{background:rgba(140,180,255,.15);color:#a9c4ff;}.sfc-s.none{background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);}' +
-    '.sfc-p{color:#f3a3a3;}' +
-    '@media (max-width:640px){.sfc-o{padding:16px 8px;}.sfc-d{padding:20px 14px;}.sfc-tb{font-size:11px;}.sfc-tb th,.sfc-tb td{padding:6px 4px;}.sfc-s{white-space:normal;letter-spacing:0;}.sfc-tb th:nth-child(3),.sfc-tb td:nth-child(3){display:none;}}';
+    '.sfc-gn{font-size:15px;font-weight:600;color:#1b2a22;}.sfc-gm{font-size:13px;color:#5a6862;margin-top:2px;}' +
+    '.sfc-tb{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;}' +
+    '.sfc-tb th{text-align:left;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#765829;padding:6px 8px;border-bottom:1px solid rgba(176,141,87,0.39);}' +
+    '.sfc-tb td{padding:8px;border-bottom:1px solid rgba(27,42,34,0.1);vertical-align:top;line-height:1.5;color:#3e4e46;overflow-wrap:anywhere;}' +
+    '.sfc-s{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:10px;white-space:nowrap;}' +
+    '.sfc-s.ok{background:rgba(125,219,163,.15);color:#1f4d3a;}.sfc-s.wait{background:rgba(176,141,87,0.18);color:#765829;}' +
+    '.sfc-s.prog{background:rgba(140,180,255,.15);color:#2e59b8;}.sfc-s.none{background:rgba(27,42,34,0.048);color:#5a6862;}' +
+    '.sfc-p{color:#b22c2c;}' +
+    '@media (max-width:640px){.sfc-o{padding:16px 8px;}.sfc-d{padding:20px 14px;}.sfc-tb{font-size:13px;}.sfc-tb th,.sfc-tb td{padding:6px 4px;}.sfc-s{white-space:normal;letter-spacing:0;}.sfc-tb th:nth-child(3),.sfc-tb td:nth-child(3){display:none;}}';
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function fmt(iso) { if (!iso) return ''; var d = new Date(iso); return isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); }
   function close() { var o = document.getElementById('sfcO'); if (o) o.parentNode.removeChild(o); }

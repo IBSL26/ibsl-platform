@@ -24,33 +24,33 @@
  */
 (function(){
   'use strict';
-  var CSS='.tw-bar{background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.28);border-radius:3px;padding:16px 18px;margin:16px 0;}'+
-    '.tw-h{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold,#c9a84c);margin-bottom:10px;}'+
+  var CSS='.tw-bar{background:rgba(176,141,87,0.072);border:1px solid rgba(176,141,87,0.364);border-radius:10px;padding:16px 18px;margin:16px 0;}'+
+    '.tw-h{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold,#765829);margin-bottom:10px;}'+
     '.tw-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;}'+
-    '.tw-lbl{font-size:11px;color:rgba(255,255,255,.75);font-weight:600;}'+
-    '.tw-sel{background:#0f1a12;color:#fff;border:1px solid rgba(26,122,106,.45);border-radius:2px;padding:7px 10px;font-family:inherit;font-size:12px;min-width:220px;}'+
-    '.tw-you{font-size:11px;color:#5ecba1;font-weight:600;}'+
+    '.tw-lbl{font-size:13px;color:#3e4e46;font-weight:600;}'+
+    '.tw-sel{background:#f6f3ec;color:#1b2a22;border:1px solid rgba(26,122,106,.45);border-radius:10px;padding:7px 10px;font-family:inherit;font-size:13px;min-width:220px;}'+
+    '.tw-you{font-size:13px;color:#1f4d3a;font-weight:600;}'+
     '.tw-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px;}'+
-    '.tw-chip{font-size:11px;padding:4px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.6);}'+
-    '.tw-chip.ok{border-color:rgba(94,203,161,.55);color:#5ecba1;background:rgba(94,203,161,.08);}'+
-    '.tw-chip.sc{border-color:rgba(201,168,76,.6);color:var(--gold,#c9a84c);}'+
-    '.tw-btn{padding:9px 20px;border-radius:2px;font-family:inherit;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;background:rgba(26,122,106,.15);border:1px solid rgba(26,122,106,.5);color:#5ecba1;}'+
+    '.tw-chip{font-size:13px;padding:4px 10px;border-radius:12px;border:1px solid rgba(27,42,34,0.18);color:#5a6862;}'+
+    '.tw-chip.ok{border-color:rgba(94,203,161,.55);color:#1f4d3a;background:rgba(94,203,161,.08);}'+
+    '.tw-chip.sc{border-color:rgba(176,141,87,0.78);color:var(--gold,#765829);}'+
+    '.tw-btn{padding:9px 20px;border-radius:10px;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;background:rgba(26,122,106,.15);border:1px solid rgba(26,122,106,.5);color:#1f4d3a;}'+
     '.tw-btn[disabled]{opacity:.4;cursor:not-allowed;}'+
-    '.tw-note{font-size:12px;line-height:1.7;color:rgba(255,255,255,.7);margin-top:8px;}'+
-    '.tw-note.ok{color:#5ecba1;}.tw-note.warn{color:#f0c060;}'+
+    '.tw-note{font-size:13px;line-height:1.7;color:#3e4e46;margin-top:8px;}'+
+    '.tw-note.ok{color:#1f4d3a;}.tw-note.warn{color:#765829;}'+
     '.tw-ro textarea[disabled],.tw-ro input[disabled],.tw-ro select[disabled]{opacity:.85;cursor:default;}'+
     '.tw-ro .tw-scribe-only{display:none!important;}'+
-    '.tw-stand{border:1px solid rgba(201,168,76,.35);border-left:3px solid var(--gold,#c9a84c);background:rgba(201,168,76,.05);border-radius:3px;padding:16px 18px;margin:18px 0;}'+
-    '.tw-stand-h{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold,#c9a84c);margin-bottom:8px;}'+
-    '.tw-stand p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.75);margin:0 0 10px;}'+
-    '.tw-stand textarea{width:100%;min-height:110px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);border-radius:3px;color:#fff;font-family:inherit;font-size:13px;line-height:1.6;padding:10px 12px;resize:vertical;}'+
+    '.tw-stand{border:1px solid rgba(176,141,87,0.455);border-left:3px solid var(--gold,rgba(176,141,87,1));background:rgba(176,141,87,0.06);border-radius:10px;padding:16px 18px;margin:18px 0;}'+
+    '.tw-stand-h{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold,#765829);margin-bottom:8px;}'+
+    '.tw-stand p{font-size:14px;line-height:1.7;color:#3e4e46;margin:0 0 10px;}'+
+    '.tw-stand textarea{width:100%;min-height:110px;background:rgba(31,77,58,0.04);border:1px solid rgba(27,42,34,0.14);border-radius:10px;color:#1b2a22;font-family:inherit;font-size:14px;line-height:1.6;padding:10px 12px;resize:vertical;}'+
     '.tw-stand textarea[disabled]{opacity:.85;}'+
-    '.tw-stand-n{font-size:11px;color:rgba(255,255,255,.55);margin-top:6px;}'+
-    '.tw-stand-n.over{color:#e8a598;font-weight:600;}'+
-    '.tw-live{margin-top:12px;border-left:3px solid #5ecba1;background:rgba(94,203,161,.06);border-radius:2px;padding:10px 14px;}'+
-    '.tw-live-h{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#5ecba1;margin-bottom:6px;}'+
-    '.tw-live-w{font-size:12px;color:rgba(255,255,255,.75);font-weight:600;margin-bottom:6px;}'+
-    '.tw-live-t{font-size:13px;line-height:1.65;color:#fff;white-space:pre-wrap;max-height:220px;overflow:auto;}';
+    '.tw-stand-n{font-size:13px;color:#5a6862;margin-top:6px;}'+
+    '.tw-stand-n.over{color:#a03c28;font-weight:600;}'+
+    '.tw-live{margin-top:12px;border-left:3px solid #1f4d3a;background:rgba(94,203,161,.06);border-radius:10px;padding:10px 14px;}'+
+    '.tw-live-h{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#1f4d3a;margin-bottom:6px;}'+
+    '.tw-live-w{font-size:13px;color:#3e4e46;font-weight:600;margin-bottom:6px;}'+
+    '.tw-live-t{font-size:14px;line-height:1.65;color:#1b2a22;white-space:pre-wrap;max-height:220px;overflow:auto;}';
   var T={cfg:null,st:null,ctx:null,q:{},timer:null,busy:false,poll:null,obs:null,msg:'',stand:'',cur:null,live:null,noLive:false};
   /* 13 Nov 2026: the stored group values. A save that matches what is stored is skipped, so reopening a page
      or moving between steps does not count as a change and does not clear the members' agreement. */
@@ -181,7 +181,7 @@
     var note='';
     if(st.all_agreed)note='<div class="tw-note ok">✓ Every member has agreed. Your group\'s work goes into your team\'s Capstone S2R® Blueprint.</div>';
     else if(!st.scribe_id)note='<div class="tw-note">Choose your scribe for this work. The scribe types what your group agrees; the entries appear on every member\'s page.</div>';
-    else if(isScribe())note='<div class="tw-note">You are the scribe. Type what your group agrees. There is no Save button: each entry saves on its own and appears on every member\'s page.'+(T.busy||Object.keys(T.q).length?' <b style="color:#c9a84c">Saving…</b>':(T.savedAt?' <b style="color:#5ecba1">✓ Saved at '+T.savedAt+'</b>':''))+'</div>';
+    else if(isScribe())note='<div class="tw-note">You are the scribe. Type what your group agrees. There is no Save button: each entry saves on its own and appears on every member\'s page.'+(T.busy||Object.keys(T.q).length?' <b style="color:#765829">Saving…</b>':(T.savedAt?' <b style="color:#1f4d3a">✓ Saved at '+T.savedAt+'</b>':''))+'</div>';
     else note='<div class="tw-note">'+esc(nameOf(st.scribe_id))+' is the scribe. The group\'s entries appear below as they are saved.</div>';
     if(st.version>0&&!st.all_agreed){
       if(missing)note+='<div class="tw-note warn">Still to complete before your group can agree: '+esc(missing)+'</div>';

@@ -257,6 +257,8 @@ html = injectAll(html, '%%SB_URL%%', SB_URL);
 html = injectAll(html, '%%SB_ANON%%', SB_ANON);
 
 assert(html.indexOf('%%') < 0, 'unreplaced %%placeholder%% remains in output');
+// The unit pages use the website's fonts; the printed portfolio keeps its own.
+html = html.replace(/\bNunito\b/g, 'Montserrat').replace(/\bOutfit\b/g, 'Cormorant Garamond');
 fs.writeFileSync(OUT, html, 'utf8');
 
 console.log('\n=== build_collection.js report ===');

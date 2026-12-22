@@ -247,8 +247,8 @@
   // Submit to Facilitator: solid gold on every unit page, so it stands out at the end of the last section.
   (function () {
     var st = document.createElement('style');
-    st.textContent = '.send-btn[onclick*="sendToFacilitator"]{background:#c9a84c!important;border:1px solid #c9a84c!important;color:#111811!important;font-size:13px!important;padding:17px!important;}' +
-      '.send-btn[onclick*="sendToFacilitator"]:hover{background:#e8c96a!important;border-color:#e8c96a!important;}';
+    st.textContent = '.send-btn[onclick*="sendToFacilitator"]{background:#1f4d3a !important;border:1px solid rgba(176,141,87,1)!important;color:#ffffff !important;font-size:14px!important;padding:17px!important;}' +
+      '.send-btn[onclick*="sendToFacilitator"]:hover{background:#b08d57!important;border-color:rgba(176,141,87,1)!important;}';
     (document.head || document.documentElement).appendChild(st);
   })();
 

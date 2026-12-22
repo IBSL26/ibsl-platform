@@ -3,20 +3,20 @@
  * (heading with the agreement badge, each part opening and closing, a clean table inside).
  * It reads text the unit already builds; it saves nothing and does not touch the scribe/Agree process. */
 (function(){
-  var CSS='.s2r-rt{width:100%;border-collapse:collapse;margin:10px 0 8px;font-size:12.5px;line-height:1.6;}'+
-  '.s2r-rt th,.s2r-rt td{padding:8px 12px;border:1px solid rgba(255,255,255,.09);vertical-align:top;text-align:left;}'+
-  '.s2r-rt .rt-k{width:32%;font-weight:600;color:rgba(255,255,255,.88);background:rgba(255,255,255,.03);}'+
-  '.s2r-rt .rt-v{color:rgba(255,255,255,.8);white-space:pre-wrap;overflow-wrap:anywhere;}'+
-  '.s2r-rt i{color:rgba(255,255,255,.35);}'+
-  '.s2r-rt tr.rt-s th,.s2r-rt tr.rt-s td{background:rgba(94,203,161,.10);color:#fff;font-weight:700;white-space:pre-wrap;}'+
-  '.s2r-rt tr.rt-s th{width:32%;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.75);}.s2r-rt tr.rt-s th[colspan]{width:auto;}'+
-  '.s2r-rec-out{border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:14px 16px;margin:18px 0 14px;}'+
-  '.s2r-rec-h{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.55);margin:0 0 8px;}'+
-  '.s2r-conf{display:inline-block;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border-radius:2px;padding:3px 8px;margin-left:8px;}'+
-  '.s2r-conf.yes{background:rgba(39,174,96,.15);color:#5ecba1;}.s2r-conf.no{background:rgba(255,255,255,.07);color:rgba(255,255,255,.5);}'+
-  '.s2r-recd{border-top:1px solid rgba(255,255,255,.07);padding:8px 0;}'+
-  '.s2r-recd summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#fff;line-height:1.6;}'+
-  '.s2r-recd summary span{font-weight:400;color:rgba(255,255,255,.55);margin-left:8px;}'+
+  var CSS='.s2r-rt{width:100%;border-collapse:collapse;margin:10px 0 8px;font-size:13px;line-height:1.6;}'+
+  '.s2r-rt th,.s2r-rt td{padding:8px 12px;border:1px solid rgba(27,42,34,0.1);vertical-align:top;text-align:left;}'+
+  '.s2r-rt .rt-k{width:32%;font-weight:600;color:#1b2a22;background:rgba(27,42,34,0.024);}'+
+  '.s2r-rt .rt-v{color:#3e4e46;white-space:pre-wrap;overflow-wrap:anywhere;}'+
+  '.s2r-rt i{color:#5a6862;}'+
+  '.s2r-rt tr.rt-s th,.s2r-rt tr.rt-s td{background:rgba(94,203,161,.10);color:#1b2a22;font-weight:700;white-space:pre-wrap;}'+
+  '.s2r-rt tr.rt-s th{width:32%;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#3e4e46;}.s2r-rt tr.rt-s th[colspan]{width:auto;}'+
+  '.s2r-rec-out{border:1px solid rgba(27,42,34,0.1);border-radius:10px;padding:14px 16px;margin:18px 0 14px;}'+
+  '.s2r-rec-h{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#5a6862;margin:0 0 8px;}'+
+  '.s2r-conf{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:10px;padding:3px 8px;margin-left:8px;}'+
+  '.s2r-conf.yes{background:rgba(39,174,96,.15);color:#1f4d3a;}.s2r-conf.no{background:rgba(27,42,34,0.05);color:#5a6862;}'+
+  '.s2r-recd{border-top:1px solid rgba(27,42,34,0.1);padding:8px 0;}'+
+  '.s2r-recd summary{cursor:pointer;font-size:13px;font-weight:700;color:#1b2a22;line-height:1.6;}'+
+  '.s2r-recd summary span{font-weight:400;color:#5a6862;margin-left:8px;}'+
   '@media(max-width:640px){.s2r-rt .rt-k{width:40%;}}';
   function addCss(){if(document.getElementById('s2r-rt-css'))return;var s=document.createElement('style');s.id='s2r-rt-css';s.textContent=CSS;(document.head||document.documentElement).appendChild(s);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addCss);else addCss();

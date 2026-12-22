@@ -196,29 +196,29 @@
     if ((!mount && !ref) || document.getElementById('bmPanel')) return;
 
     var css = el('style'); css.textContent =
-      '.bm-panel{position:fixed;top:80px;right:16px;width:280px;max-width:calc(100vw - 32px);background:#fff;color:#1c1c1c;border-top:3px solid #c9a84c;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:16px;z-index:9000;font-size:13px;box-sizing:border-box;display:none}' +
+      '.bm-panel{position:fixed;top:80px;right:16px;width:280px;max-width:calc(100vw - 32px);background:#fff;color:#1c1c1c;border-top:3px solid rgba(176,141,87,1);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:16px;z-index:9000;font-size:14px;box-sizing:border-box;display:none}' +
       '.bm-panel.open{display:block}' +
       '.bm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}' +
       '.bm-title{font-weight:700;color:#1a3a2a;font-size:15px}' +
-      '.bm-x{background:none;border:0;font-size:20px;line-height:1;cursor:pointer;color:#6b7280;padding:0 4px}' +
-      '.bm-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#6b7280;margin:10px 0 5px}' +
+      '.bm-x{background:none;border:0;font-size:20px;line-height:1;cursor:pointer;color:#5a6862;padding:0 4px}' +
+      '.bm-label{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#5a6862;margin:10px 0 5px}' +
       '.bm-row{display:flex;gap:6px;flex-wrap:wrap}' +
-      '.bm-choice{flex:1 1 auto;padding:7px 2px;border:1px solid #d1d5db;background:#fff;color:#1c1c1c;border-radius:3px;cursor:pointer;font:inherit;font-size:12px;white-space:nowrap}' +
-      '.bm-choice.on{background:#1a3a2a;border-color:#1a3a2a;color:#fff}' +
+      '.bm-choice{flex:1 1 auto;padding:7px 2px;border:1px solid #d1d5db;background:#fff;color:#1c1c1c;border-radius:10px;cursor:pointer;font:inherit;font-size:13px;white-space:nowrap}' +
+      '.bm-choice.on{background:#1f4d3a;border-color:rgba(27,42,34,.14);color:#ffffff}' +
       '.bm-vol{width:100%;accent-color:#1a3a2a;margin:0}' +
-      '.bm-play{width:100%;margin-top:14px;padding:10px;background:#c9a84c;color:#0f2419;border:0;border-radius:3px;font:inherit;font-weight:700;cursor:pointer}' +
+      '.bm-play{width:100%;margin-top:14px;padding:10px;background:#1f4d3a;color:#ffffff;border:0;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}' +
       '.bm-status{text-align:center;margin-top:8px;font-weight:600;color:#1a3a2a}' +
-      '.bm-note{margin-top:8px;font-size:11.5px;line-height:1.45;color:#6b7280}' +
-      '.bm-inline{position:static;display:block;width:100%;max-width:340px;background:none;color:#fff;border-top:1px solid rgba(201,168,76,.3);border-radius:0;box-shadow:none;padding:18px 0 0;margin-top:22px}' +
-      '.bm-inline .bm-title{color:#fff;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;font-weight:400}' +
-      '.bm-inline .bm-label{color:rgba(255,255,255,.55)}' +
-      '.bm-inline .bm-choice{background:none;color:#fff;border-color:rgba(255,255,255,.3)}' +
-      '.bm-inline .bm-choice.on{background:#c9a84c;border-color:#c9a84c;color:#0f2419}' +
+      '.bm-note{margin-top:8px;font-size:13px;line-height:1.45;color:#5a6862}' +
+      '.bm-inline{position:static;display:block;width:100%;max-width:340px;background:none;color:#1b2a22;border-top:1px solid rgba(176,141,87,0.39);border-radius:0;box-shadow:none;padding:18px 0 0;margin-top:22px}' +
+      '.bm-inline .bm-title{color:#1b2a22;font-family:"Outfit",Georgia,serif;font-size:1.25rem;font-weight:400}' +
+      '.bm-inline .bm-label{color:#5a6862}' +
+      '.bm-inline .bm-choice{background:none;color:#1b2a22;border-color:rgba(27,42,34,0.2)}' +
+      '.bm-inline .bm-choice.on{background:#1f4d3a;border-color:rgba(176,141,87,1);color:#ffffff}' +
       '.bm-inline .bm-vol{accent-color:#c9a84c}' +
-      '.bm-inline .bm-status{color:#fff}' +
-      '.bm-inline .bm-note{color:rgba(255,255,255,.55)}' +
+      '.bm-inline .bm-status{color:#1b2a22}' +
+      '.bm-inline .bm-note{color:#5a6862}' +
       '@media (max-width:640px){.bm-inline{max-width:none}}' +
-      '@media (max-width:640px){#bmOpen{position:fixed;right:16px;bottom:16px;z-index:8999;background:#1a3a2a;color:#fff;border-color:#c9a84c}.bm-panel{top:auto;bottom:64px}}';
+      '@media (max-width:640px){#bmOpen{position:fixed;right:16px;bottom:16px;z-index:8999;background:#ffffff;color:#1b2a22;border-color:rgba(176,141,87,1)}.bm-panel{top:auto;bottom:64px}}';
     document.head.appendChild(css);
 
     if (!mount) {

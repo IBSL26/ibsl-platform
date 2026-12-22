@@ -19,8 +19,8 @@
     Promise.resolve(client.rpc('get_u1_sheet', { p_profile_id: profileId, p_cohort_id: cohortId })).then(function (r) {
       if (!r || r.error || !r.data) return;
       var marks = r.data.marks || {}, answered = r.data.answered || [];
-      var line = opts.dark ? 'rgba(255,255,255,.15)' : '#ddd';
-      var head = opts.dark ? 'rgba(201,168,76,.6)' : '#c9a84c';
+      var line = opts.dark ? 'rgba(27,42,34,0.15)' : '#1b2a22';
+      var head = opts.dark ? '#765829' : '#765829';
       var wrap = document.createElement('div');
       wrap.style.cssText = 'margin:16px 0;';
       var h = document.createElement(opts.dark ? 'div' : 'div');
@@ -30,12 +30,12 @@
       wrap.appendChild(h);
       if (opts.sub !== false) {
         var p = document.createElement('div');
-        p.style.cssText = 'font-size:12px;opacity:.8;margin-bottom:8px;';
+        p.style.cssText = 'font-size:13px;opacity:.8;margin-bottom:8px;';
         p.textContent = 'Each reflection, the skill it evidences and your facilitator’s judgement of the evidence.';
         wrap.appendChild(p);
       }
       var t = document.createElement('table');
-      t.style.cssText = 'width:100%;border-collapse:collapse;font-size:12px;line-height:1.5;';
+      t.style.cssText = 'width:100%;border-collapse:collapse;font-size:13px;line-height:1.5;';
       var tr0 = document.createElement('tr');
       ['Section', 'Reflection', 'Skill', 'Skill evidence'].forEach(function (x) {
         var th = document.createElement('th');
